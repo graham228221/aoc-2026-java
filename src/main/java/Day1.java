@@ -4,6 +4,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
+import javax.swing.SwingUtilities;
+
 import main.java.utils.InputFile;
 
 public class Day1 {
@@ -39,5 +41,7 @@ public class Day1 {
         System.out.println("Part 1 answer: " + part1Answer);
         System.out.println("Part 2 answer: " + part2Answer);
 
+        // AI Generated:
+        SwingUtilities.invokeLater(() -> Day1Visualization.show(sortedGroups));
     }
 }
