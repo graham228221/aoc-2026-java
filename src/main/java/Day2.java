@@ -4,6 +4,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
+import javax.swing.SwingUtilities;
+
 import main.java.utils.InputFile;
 
 public class Day2 {
@@ -14,15 +16,15 @@ public class Day2 {
     static final Integer WAYPOINT_DISTANCE = WAYPOINT_PATTERN.length();
 
     public static void main(String[] args) {
-        String instructions = TEST_MODE ? new InputFile(DAY).testLines.get(0) : new InputFile(DAY).inputLines.get(0);
-        String[] steps = instructions.split("");
+        String robotInstructions = TEST_MODE ? new InputFile(DAY).testLines.get(0) : new InputFile(DAY).inputLines.get(0);
+        String[] robotSteps = robotInstructions.split("");
 
-        System.out.println("number of steps: " + steps.length);
+        System.out.println("number of steps: " + robotSteps.length);
 
         int currentPlace = 0;
         var distance = 0;
 
-        for (String step : steps) {
+        for (String step : robotSteps) {
             int stepIndex = WAYPOINT_PATTERN.indexOf(step);
             distance += calculateDistance(stepIndex, currentPlace);
             currentPlace = stepIndex;
@@ -32,7 +34,7 @@ public class Day2 {
         System.out.println("total distance (part 1 answer): " + distance);
 
         Map<String, List<String>> grouped =
-                List.of(steps).stream().collect(Collectors.groupingBy(step -> step));
+                List.of(robotSteps).stream().collect(Collectors.groupingBy(step -> step));
 
         Integer maxDistance = 0;
         currentPlace = 0;
@@ -86,7 +88,12 @@ public class Day2 {
         }
 
         System.out.println("max distance (part 2 answer): " + maxDistance);
-        
+
+        int finalPart1Distance = distance;
+        int finalPart2Distance = maxDistance;
+        SwingUtilities.invokeLater(
+                () -> Day2Visualisation.show(
+                        robotSteps, finalPart1Distance, finalPart2Distance));
     }
 
     private static int calculateDistance(int stepIndex, int currentPlace) {
