@@ -2,6 +2,8 @@ package main.java;
 
 import java.util.List;
 
+import javax.swing.SwingUtilities;
+
 import main.java.utils.InputFile;
 
 public class Day3 {
@@ -65,6 +67,11 @@ public class Day3 {
             System.out.println();
         }
         System.out.println("*** Total tree squares found: " + treeSquareCount + " ***");
+
+        Integer finalTreeSquareCount = treeSquareCount;
+        SwingUtilities.invokeLater(
+                () -> Day3Visualisation.show(
+                        map, trees, PART2, finalTreeSquareCount));
     }
 
     private static String[][] getMap() {
